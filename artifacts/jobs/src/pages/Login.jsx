@@ -47,10 +47,13 @@ export default function Login() {
                   />
                 </div>
                 <div className="mb-4">
-                  <label className="form-label">Password</label>
+                  <div className="d-flex justify-content-between align-items-center">
+                    <label className="form-label mb-0">Password</label>
+                    <Link to="/forgot-password" className="small text-decoration-none">Forgot password?</Link>
+                  </div>
                   <input
                     type="password"
-                    className="form-control form-control-lg"
+                    className="form-control form-control-lg mt-1"
                     required
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}

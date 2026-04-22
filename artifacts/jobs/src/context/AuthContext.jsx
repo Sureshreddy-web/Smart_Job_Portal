@@ -63,8 +63,17 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const resetPassword = ({ email, newPassword }) => {
+    const users = readUsers();
+    const idx = users.findIndex((u) => u.email.toLowerCase() === email.toLowerCase());
+    if (idx === -1) throw new Error("No account found with that email address.");
+    users[idx] = { ...users[idx], password: newPassword };
+    writeUsers(users);
+    return true;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, signup, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, signup, login, logout, resetPassword }}>
       {children}
     </AuthContext.Provider>
   );
