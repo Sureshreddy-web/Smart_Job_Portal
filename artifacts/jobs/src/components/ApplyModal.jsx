@@ -15,7 +15,7 @@ export default function ApplyModal({ open, job, user, onClose, onSubmit }) {
     if (!open) return;
     setName(user?.name || "");
     setEmail(user?.email || "");
-    setPhone("");
+    setPhone("+91 ");
     setCoverNote("");
     setResume(getResume());
     setError("");
@@ -41,7 +41,9 @@ export default function ApplyModal({ open, job, user, onClose, onSubmit }) {
   const validate = () => {
     if (!name.trim()) return "Please enter your full name.";
     if (!/^\S+@\S+\.\S+$/.test(email)) return "Please enter a valid email address.";
-    if (!/^[+\d][\d\s\-()]{6,}$/.test(phone)) return "Please enter a valid phone number.";
+    if (!/^\+91[\s-]?\d{10}$/.test(phone.replace(/\s+/g, " ").trim())) {
+      return "Phone number must start with +91 and be followed by a 10-digit Indian number.";
+    }
     if (!resume) return "Please upload your resume (PDF or Word, max 2 MB).";
     return "";
   };
@@ -81,7 +83,21 @@ export default function ApplyModal({ open, job, user, onClose, onSubmit }) {
                   </div>
                   <div className="col-md-6">
                     <label className="form-label">Phone number <span className="text-danger">*</span></label>
-                    <input type="tel" className="form-control" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 555 123 4567" required />
+                    <div className="input-group">
+                      <span className="input-group-text">+91</span>
+                      <input
+                        type="tel"
+                        className="form-control"
+                        value={phone.replace(/^\+91\s?/, "")}
+                        onChange={(e) => {
+                          const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+                          setPhone(`+91 ${digits}`);
+                        }}
+                        placeholder="98765 43210"
+                        maxLength={10}
+                        required
+                      />
+                    </div>
                   </div>
                   <div className="col-md-6">
                     <label className="form-label">Resume <span className="text-danger">*</span></label>
