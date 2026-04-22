@@ -34,3 +34,12 @@ A full-stack banking app with auth, accounts, deposits/withdrawals/transfers, an
 - **Backend**: `artifacts/api-server` (Express). Routes under `/api/auth/*` and `/api/accounts/*`. JWT auth via `Authorization: Bearer <token>`; uses `SESSION_SECRET` env var.
 - **DB schema**: `lib/db/src/schema/index.ts` — `users`, `accounts`, `transactions`.
 - **Original Spring Boot deliverable** preserved in `banking-system/` folder (Java + MySQL + plain React).
+
+## Smart Job Portal
+
+A frontend-only React app served at `/jobs/`.
+
+- **Frontend**: `artifacts/jobs` (React JSX — no TypeScript — + Bootstrap 5 + React Router + Axios).
+- **Auth & data**: `localStorage` only, no backend.
+- **Jobs API**: public Remotive API (`https://remotive.com/api/remote-jobs`).
+- **Docs**: see `artifacts/jobs/README.md` for folder structure and standalone setup steps.

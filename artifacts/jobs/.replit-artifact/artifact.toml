@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/jobs/"
+title = "Smart Job Portal"
+version = "1.0.0"
+id = "artifacts/jobs"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/jobs/" ]
+localPort = 18858
+
+[services.development]
+run = "pnpm --filter @workspace/jobs run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jobs", "run", "build" ]
+publicDir = "artifacts/jobs/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18858"
+BASE_PATH = "/jobs/"
