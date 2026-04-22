@@ -5,6 +5,7 @@ import Spinner from "@/components/Spinner.jsx";
 import { applyToJob, isApplied } from "@/lib/applications.js";
 import { useAuth } from "@/context/AuthContext.jsx";
 import CompanyLogo from "@/components/CompanyLogo.jsx";
+import ApplyModal from "@/components/ApplyModal.jsx";
 
 export default function JobDetails() {
   const { id } = useParams();
@@ -15,6 +16,7 @@ export default function JobDetails() {
   const [message, setMessage] = useState("");
   const [messageKind, setMessageKind] = useState("success");
   const [alreadyApplied, setAlreadyApplied] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -37,10 +39,16 @@ export default function JobDetails() {
       setMessage("Please log in to apply for this job.");
       return;
     }
-    const res = applyToJob(job);
+    setMessage("");
+    setShowModal(true);
+  };
+
+  const handleSubmitApplication = (applicant) => {
+    const res = applyToJob(job, applicant);
     setMessageKind(res.added ? "success" : "warning");
     setMessage(res.message);
     setAlreadyApplied(true);
+    setShowModal(false);
   };
 
   if (loading) return <Spinner label="Loading job..." />;
@@ -101,6 +109,14 @@ export default function JobDetails() {
           />
         </div>
       </div>
+
+      <ApplyModal
+        open={showModal}
+        job={job}
+        user={user}
+        onClose={() => setShowModal(false)}
+        onSubmit={handleSubmitApplication}
+      />
     </div>
   );
 }

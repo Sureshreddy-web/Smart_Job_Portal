@@ -8,7 +8,7 @@ export function isApplied(jobId) {
   return getApplied().some((j) => String(j.id) === String(jobId));
 }
 
-export function applyToJob(job) {
+export function applyToJob(job, applicant = {}) {
   const list = getApplied();
   if (list.some((j) => String(j.id) === String(job.id))) {
     return { added: false, message: "You have already applied to this job." };
@@ -23,6 +23,15 @@ export function applyToJob(job) {
     salary: job.salary,
     url: job.url,
     appliedAt: new Date().toISOString(),
+    applicant: {
+      name: applicant.name || "",
+      email: applicant.email || "",
+      phone: applicant.phone || "",
+      coverNote: applicant.coverNote || "",
+      resume: applicant.resume
+        ? { name: applicant.resume.name, size: applicant.resume.size, type: applicant.resume.type }
+        : null,
+    },
   });
   localStorage.setItem(KEY, JSON.stringify(list));
   return { added: true, message: "Application submitted successfully!" };
