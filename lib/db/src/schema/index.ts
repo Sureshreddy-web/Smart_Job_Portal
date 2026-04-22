@@ -1,20 +1,40 @@
-// Export your models here. Add one export per file
-// export * from "./posts";
-//
-// Each model/table should ideally be split into different files.
-// Each model/table should define a Drizzle table, insert schema, and types:
-//
-//   import { pgTable, text, serial } from "drizzle-orm/pg-core";
-//   import { createInsertSchema } from "drizzle-zod";
-//   import { z } from "zod/v4";
-//
-//   export const postsTable = pgTable("posts", {
-//     id: serial("id").primaryKey(),
-//     title: text("title").notNull(),
-//   });
-//
-//   export const insertPostSchema = createInsertSchema(postsTable).omit({ id: true });
-//   export type InsertPost = z.infer<typeof insertPostSchema>;
-//   export type Post = typeof postsTable.$inferSelect;
+import {
+  pgTable,
+  serial,
+  bigserial,
+  bigint,
+  varchar,
+  text,
+  numeric,
+  timestamp,
+} from "drizzle-orm/pg-core";
 
-export {}
+export const users = pgTable("users", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 150 }).notNull().unique(),
+  password: text("password").notNull(),
+  role: varchar("role", { length: 20 }).notNull().default("USER"),
+  createdAt: timestamp("created_at", { withTimezone: false }).defaultNow().notNull(),
+});
+
+export const accounts = pgTable("accounts", {
+  accountId: bigserial("account_id", { mode: "number" }).primaryKey(),
+  userId: bigint("user_id", { mode: "number" }).notNull(),
+  accountNumber: varchar("account_number", { length: 20 }).notNull().unique(),
+  balance: numeric("balance", { precision: 15, scale: 2 }).notNull().default("0.00"),
+  createdAt: timestamp("created_at", { withTimezone: false }).defaultNow().notNull(),
+});
+
+export const transactions = pgTable("transactions", {
+  txnId: bigserial("txn_id", { mode: "number" }).primaryKey(),
+  fromAccount: bigint("from_account", { mode: "number" }),
+  toAccount: bigint("to_account", { mode: "number" }),
+  amount: numeric("amount", { precision: 15, scale: 2 }).notNull(),
+  type: varchar("type", { length: 20 }).notNull(),
+  date: timestamp("date", { withTimezone: false }).defaultNow().notNull(),
+});
+
+export type User = typeof users.$inferSelect;
+export type Account = typeof accounts.$inferSelect;
+export type Transaction = typeof transactions.$inferSelect;

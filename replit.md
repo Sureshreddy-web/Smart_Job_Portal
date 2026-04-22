@@ -25,3 +25,12 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Banking System (SecureBank)
+
+A full-stack banking app with auth, accounts, deposits/withdrawals/transfers, and transaction history.
+
+- **Frontend**: `artifacts/bank` (React + Vite + Tailwind v4 + wouter), preview at `/`.
+- **Backend**: `artifacts/api-server` (Express). Routes under `/api/auth/*` and `/api/accounts/*`. JWT auth via `Authorization: Bearer <token>`; uses `SESSION_SECRET` env var.
+- **DB schema**: `lib/db/src/schema/index.ts` — `users`, `accounts`, `transactions`.
+- **Original Spring Boot deliverable** preserved in `banking-system/` folder (Java + MySQL + plain React).
