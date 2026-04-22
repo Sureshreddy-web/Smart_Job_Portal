@@ -1,23 +1,12 @@
 import { Link } from "react-router-dom";
+import CompanyLogo from "./CompanyLogo.jsx";
 
 export default function JobCard({ job }) {
   return (
     <div className="card job-card h-100 shadow-sm">
       <div className="card-body d-flex flex-column">
         <div className="d-flex align-items-start gap-3 mb-3">
-          {job.company_logo ? (
-            <img
-              src={job.company_logo}
-              alt={job.company_name}
-              width={48}
-              height={48}
-              className="rounded border"
-              style={{ objectFit: "contain", background: "#fff" }}
-              onError={(e) => { e.currentTarget.style.display = "none"; }}
-            />
-          ) : (
-            <div className="brand-logo" />
-          )}
+          <CompanyLogo src={job.company_logo} name={job.company_name} size={48} />
           <div className="flex-grow-1">
             <h5 className="card-title mb-1">{job.title}</h5>
             <div className="text-secondary small">{job.company_name}</div>

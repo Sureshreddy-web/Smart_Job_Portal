@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getApplied, removeApplication } from "@/lib/applications.js";
 import { useAuth } from "@/context/AuthContext.jsx";
+import ResumeUpload from "@/components/ResumeUpload.jsx";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -26,6 +27,8 @@ export default function Dashboard() {
         </div>
         <Link to="/" className="btn btn-outline-primary">+ Browse more jobs</Link>
       </div>
+
+      <ResumeUpload />
 
       {jobs.length === 0 ? (
         <div className="empty-state">

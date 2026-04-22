@@ -4,6 +4,7 @@ import { fetchJobById } from "@/api/jobs.js";
 import Spinner from "@/components/Spinner.jsx";
 import { applyToJob, isApplied } from "@/lib/applications.js";
 import { useAuth } from "@/context/AuthContext.jsx";
+import CompanyLogo from "@/components/CompanyLogo.jsx";
 
 export default function JobDetails() {
   const { id } = useParams();
@@ -58,16 +59,7 @@ export default function JobDetails() {
       <div className="card border-0 shadow-sm rounded-4 mt-3">
         <div className="card-body p-4 p-md-5">
           <div className="d-flex flex-column flex-md-row gap-4 align-items-start mb-4">
-            {job.company_logo && (
-              <img
-                src={job.company_logo}
-                alt={job.company_name}
-                width={72}
-                height={72}
-                className="rounded border bg-white p-1"
-                style={{ objectFit: "contain" }}
-              />
-            )}
+            <CompanyLogo src={job.company_logo} name={job.company_name} size={72} />
             <div className="flex-grow-1">
               <h2 className="fw-bold mb-1">{job.title}</h2>
               <div className="text-secondary mb-2">{job.company_name}</div>
