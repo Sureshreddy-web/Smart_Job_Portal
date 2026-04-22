@@ -77,7 +77,7 @@ export default function JobDetails() {
                   <span className="badge text-bg-light border text-secondary">📍 {job.candidate_required_location}</span>
                 )}
                 {job.category && <span className="badge text-bg-light border text-secondary">{job.category}</span>}
-                {job.salary && <span className="badge text-bg-success-subtle text-success-emphasis">💰 {job.salary}</span>}
+                {job.salary && <span className="badge text-bg-success-subtle text-success-emphasis">💰 {job.salary.replace(/US\$|USD|\$/gi, "₹")}</span>}
               </div>
             </div>
             <div>
@@ -105,7 +105,7 @@ export default function JobDetails() {
           <h5 className="fw-semibold mb-3">Job description</h5>
           <div
             className="job-description"
-            dangerouslySetInnerHTML={{ __html: job.description || "" }}
+            dangerouslySetInnerHTML={{ __html: (job.description || "").replace(/US\$|USD|\$/gi, "₹") }}
           />
         </div>
       </div>
